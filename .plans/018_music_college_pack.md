@@ -24,11 +24,11 @@ with no code change of the engine. Pack: `packs/music-college/` (see its README 
 - [x] adoption_smoke (needs Chrome) on the music pack in CI: `adoption` job added 2026-11-14 (plan 019 6.1); green on a runner (run 43523345830).
 
 ## Gated (the College)
-- [ ] Entry approval, Thai formal name, admissions email, fees/scholarships, IT contact, real questions (pack README, "Needs the College").
+- [ ] (Questions for the first meeting, with defaults: `packs/music-college/KICKOFF_TH.md`.) Entry approval, Thai formal name, admissions email, fees/scholarships, IT contact, real questions (pack README, "Needs the College").
 - [ ] Hosting and PDPA review before any kernel/AI backend for the College (default: none; nothing leaves the browser).
 - [x] English degree name: `music_bachelor_majors.md` says "(Bachelor of Music)", which /academic/admission-bachelor/ does not show.
       2026-11-15: a page states it: /academic/admission-bachelor-music-education-and-pedagogy/ (linked from that page) prints "one of
       5 Majors in the Bachelor of Music program"; pack-watch now counts names on linked pages it read, so the gap is closed. The College
       still approves the entry (gated with every other entry).
-- [ ] `music_round_1.md` is past its `valid_to` (2026-11-06; `pack-expiry`): the College decides whether to retire it or keep it as history.
+- [x] `music_round_1.md` is past its `valid_to` (2026-11-06; `pack-expiry`). Verdict 2026-11-30: keep as history; the chat tags it "อาจไม่เป็นปัจจุบัน" (kb_versioning) and the College page still lists round 1. The College may retire it (KICKOFF_TH.md).
 - [ ] Owner review: `node scripts/new_agency.mjs packs/music-college /tmp/mus --draft` then open `/tmp/mus/review.html` (plan 019 4.1).
