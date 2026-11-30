@@ -14,6 +14,8 @@ node scripts/adoption_smoke.mjs /tmp/mus-site                              # all
 cargo run -q -p pack-tools --bin pack-line-kb -- /tmp/mus-site/knowledge-index.json /tmp/mus-line-kb.mjs --agency packs/music-college/agency.json   # LINE manual + voice (DRAFT header: never deploy)
 node tests/line_pack.test.mjs                                              # LINE replies on this pack: only its entries, never the Graduate School (16/16 2026-11-14)
 cargo run -q -p pack-tools --bin pack-golden -- packs/music-college /tmp/mus-site benchmark/golden/college-of-music/route.json   # route + entry per question vs this pack's own golden (231 questions, 0 differences 2026-11-14)
+cargo run -q -p pack-tools --bin pack-ask -- /tmp/mus-site real.txt --report out.md   # real questions (one per line): contact details masked, outcome + entry per question; names are NOT masked
+scripts/deploy_agency_preview.sh packs/music-college reflexwork-music draft     # demo preview from committed files: noindex + draft banner, preview branch only -> https://draft.reflexwork-music.pages.dev
 cd /tmp/mus-site && python3 -m http.server 8765 &
 node scripts/coverage_probe.mjs --url http://127.0.0.1:8765/chatbot.html --questions packs/music-college/questions.txt --no-write
 ```
