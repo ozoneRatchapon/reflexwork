@@ -546,7 +546,10 @@ async function load(){
   // ~2 MB catalogue: load in the background so it never delays the first answer; until it arrives the programme path is simply off.
   // Another agency's pack without a catalogue (programmes.json is optional, docs/adopt.md): a 404 means 'none' - the programme notice is
   // skipped and the question goes to that agency's manual. Our own site keeps 'failed' on a 404 (it always ships the catalogue).
-  fetch('./programmes.json').then(r=>{ if(r.status===404 && AGENCY.customised){ PROG_STATE='none'; return undefined; } return r.ok?r.json():null; }).then(d=>{ if(d===undefined) return; if(d && Array.isArray(d.programmes) && (d.programmes=d.programmes.filter(_okProg)).length){ PROGDOC=d; PROG=d.programmes; PROG_STATE='ok'; if(_PCTX_RESTORE && !PCTX) PCTX=PROG.find(p=>p.code===_PCTX_RESTORE)||null; _PCTX_RESTORE=''; } else PROG_STATE='failed'; }).catch(()=>{ PROG_STATE='failed'; });
+  // The agency build says whether it shipped one (agency.json "catalogue", scripts/new_agency.mjs): false = 'none' without asking, since a
+  // static host may answer a missing file with its index page (200 + HTML), which read as 'failed'.
+  if(AGENCY.customised && AGENCY.catalogue===false) PROG_STATE='none';
+  else fetch('./programmes.json').then(r=>{ if(r.status===404 && AGENCY.customised){ PROG_STATE='none'; return undefined; } return r.ok?r.json():null; }).then(d=>{ if(d===undefined) return; if(d && Array.isArray(d.programmes) && (d.programmes=d.programmes.filter(_okProg)).length){ PROGDOC=d; PROG=d.programmes; PROG_STATE='ok'; if(_PCTX_RESTORE && !PCTX) PCTX=PROG.find(p=>p.code===_PCTX_RESTORE)||null; _PCTX_RESTORE=''; } else PROG_STATE='failed'; }).catch(()=>{ PROG_STATE='failed'; });
   fetch('./system-links.json').then(r=>r.ok?r.json():null).then(d=>{ if(d && Array.isArray(d.links)) LINKS=d.links; }).catch(()=>{});
   ready=true; $('q').disabled=false; $('send').disabled=false;
   // kernel ready → replace the boot spinner with an inviting greeting
