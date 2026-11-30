@@ -44,7 +44,10 @@ if (!/<html lang="th">/.test(page)) fail('unexpected chatbot.html');
 page = page.replace('<html lang="th">', '<html lang="th" class="agency-pending">');
 writeFileSync(join(out, 'chatbot.html'), page);
 writeFileSync(join(out, 'index.html'), '<!doctype html><meta charset="utf-8"><script>location.replace("./chatbot.html"+location.search+location.hash)</script><meta http-equiv="refresh" content="1; url=./chatbot.html"><a href="./chatbot.html">เปิดผู้ช่วยตอบคำถาม</a>\n');   // keeps ?api= ?ai= ?view= when someone opens /
-cpSync(join(pack, 'agency.json'), join(out, 'agency.json'));
+// "catalogue": whether this site ships programmes.json. Written by the build, not the pack: without it the page asks for the file, and a
+// static host that answers a missing file with its index page (Cloudflare Pages: 200 + HTML, not 404) made every admission question
+// say "the catalogue failed to load" (found on the College of Music preview, 2026-11-30).
+writeFileSync(join(out, 'agency.json'), JSON.stringify({ ...agency, catalogue: existsSync(join(pack, 'programmes.json')) }, null, 2) + '\n');
 for (const opt of ['system-links.json', 'programmes.json']) if (existsSync(join(pack, opt))) cpSync(join(pack, opt), join(out, opt));
 if (!existsSync(join(out, 'system-links.json'))) writeFileSync(join(out, 'system-links.json'), JSON.stringify({ links: [] }));
 const res = execFileSync('python3', ['-I', join(root, 'submissions/build_knowledge_index.py'), '--knowledge-dir', join(pack, 'knowledge'), '--out', join(out, 'knowledge-index.json'), ...(draft ? ['--all'] : [])], { encoding: 'utf8' });

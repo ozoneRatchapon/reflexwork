@@ -37,6 +37,10 @@ path = "src/bin/pack_workers.rs"
 name = "pack-golden"
 path = "src/bin/pack_golden.rs"
 
+[[bin]]
+name = "pack-ask"
+path = "src/bin/pack_ask.rs"
+
 [dependencies]
 serde_json = { workspace = true }
 reflex-wasm = { path = "../reflex-wasm" }

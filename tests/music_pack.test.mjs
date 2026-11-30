@@ -17,6 +17,8 @@ const build = (out, ...flags) => { try { return { ok: true, log: execFileSync('n
 
 const draft = build(join(tmp, 'draft'), '--draft');
 check('the pack builds with --draft and says it is a preview', draft.ok && /DRAFT build/.test(draft.log), draft.log.slice(0, 200));
+check('the build tells the page it ships no catalogue (a host may answer the missing programmes.json with its index page)',
+  JSON.parse(readFileSync(join(tmp, 'draft', 'agency.json'), 'utf8')).catalogue === false && !existsSync(join(tmp, 'draft', 'programmes.json')));
 const publish = build(join(tmp, 'publish'));
 const files = readdirSync(join(pack, 'knowledge')).filter(f => f.endsWith('.md'));
 const approved = files.filter(f => /^approval_status:\s*"approved"/m.test(readFileSync(join(pack, 'knowledge', f), 'utf8')));

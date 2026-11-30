@@ -1,6 +1,7 @@
 //! Tools for an agency's content owner (plan 019 Phase 4): read a pack's knowledge entries and build the static review page.
 
 pub mod answer;
+pub mod ask;
 pub mod dates;
 pub mod entry;
 pub mod expiry;
