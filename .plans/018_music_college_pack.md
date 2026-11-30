@@ -31,4 +31,9 @@ with no code change of the engine. Pack: `packs/music-college/` (see its README 
       5 Majors in the Bachelor of Music program"; pack-watch now counts names on linked pages it read, so the gap is closed. The College
       still approves the entry (gated with every other entry).
 - [x] `music_round_1.md` is past its `valid_to` (2026-11-06; `pack-expiry`). Verdict 2026-11-30: keep as history; the chat tags it "อาจไม่เป็นปัจจุบัน" (kb_versioning) and the College page still lists round 1. The College may retire it (KICKOFF_TH.md).
+- [x] 2026-12-01 demo preview (owner go): https://draft.reflexwork-music.pages.dev (Pages project `reflexwork-music`, branch `draft`
+      only; production URL empty), `scripts/deploy_agency_preview.sh` (noindex + draft banner, committed files only). The live preview
+      found a bug the local server hid: Pages answers a missing programmes.json with the index page (200), so the page read the catalogue
+      as failed and answered admission questions "catalogue failed to load"; the build now writes `catalogue` into agency.json (PR #159).
+- [x] `pack-ask` for the College's real questions (masks contact details, not names) and `templates/music_round_N_2571.md` (PR #159).
 - [ ] Owner review: `node scripts/new_agency.mjs packs/music-college /tmp/mus --draft` then open `/tmp/mus/review.html` (plan 019 4.1).
