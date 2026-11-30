@@ -15,7 +15,7 @@ fn temp_dir(name: &str) -> PathBuf {
 }
 
 fn argv(items: &[&str]) -> Vec<String> {
-    items.iter().map(|s| s.to_string()).collect()
+    items.iter().map(ToString::to_string).collect()
 }
 
 #[test]

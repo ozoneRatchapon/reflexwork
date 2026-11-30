@@ -152,6 +152,6 @@ fn extract_text_content(value: &Value) -> Result<String, KernelError> {
         .as_array()
         .and_then(|arr| arr.first())
         .and_then(|item| item["text"].as_str())
-        .map(|s| s.to_string())
+        .map(ToString::to_string)
         .ok_or_else(|| KernelError::McpError("no text content in MCP response".into()))
 }

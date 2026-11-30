@@ -121,7 +121,7 @@ fn main() -> Result<(), String> {
             w += usize::from(is_wrong);
             m += usize::from(is_missed);
             if (is_wrong || is_missed) && misses.len() < 12 {
-                misses.push(format!("{} | {:?} -> route {:?}, about {:?}, expected {:?}", d.template, turn.q, route.map(|r| r.name()), got, turn.expect));
+                misses.push(format!("{} | {:?} -> route {:?}, about {:?}, expected {:?}", d.template, turn.q, route.map(reflex_wasm::route::Route::name), got, turn.expect));
             }
         }
         wrong += w;
