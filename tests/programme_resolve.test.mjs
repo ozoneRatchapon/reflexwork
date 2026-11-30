@@ -252,7 +252,12 @@ for (const q of ['สมัครเรียนได้ไหม', 'อยา�
   console.log(`  fee tables read: ${feeN}/${A.filter(p => feeL(p).length).length} announcements with a fee section`);
   check('fee rows are never silently dropped', feeLost.length === 0, feeLost.map(p => p.code).slice(0, 6).join());
   { const h = programmeCard(by['2231D03G'], DOC.fetched_at, DOC.year, 'fee').html; check('fee card shows the page\'s own amounts (Thai and international)', /50,000/.test(h) && /55,000/.test(h) && /นักศึกษาต่างชาติ/.test(h), h.slice(0, 200)); }
-  { const h = programmeCard(by['2022M04G'], DOC.fetched_at, DOC.year, 'fee').html; check('an empty fee table says so and shows no amount', /ยังไม่ระบุอัตรา/.test(h) && !/บาท\/ภาค/.test(h)); }
+  // a fee table with its headings and notes but no row: the shape 2022M04G had until the site filled it in (crawl 2026-11-30), so a
+  // fixture, not live data
+  { const head = ['ค่าใช้จ่ายตลอดหลักสูตร', 'แผนการศึกษา | ระยะเวลาศึกษาตามแผนการศึกษาของหลักสูตร | อัตราค่าธรรมเนียมเหมาจ่ายฯ ที่ต้องชำระต่อภาคการศึกษาตามแผนการศึกษาของหลักสูตร (บาท) | อัตราค่าธรรมเนียมอื่น ๆ ชำระตลอดหลักสูตร (บาท) [1]',
+      'ค่าวิจัยและ/หรือค่าอุปกรณ์พิเศษ | ค่าธรรมเนียมการศึกษาดูงาน', 'หมายเหตุ:', '[1] สำหรับอัตราค่าธรรมเนียมอื่นๆ ชำระตลอดหลักสูตร หลักสูตรอาจพิจารณาลดหย่อน'];
+    const empty = { ...evil, title: 'วิทยาศาสตรมหาบัณฑิต สาขาวิชาทดสอบ', level: 'ปริญญาโท', faculty: 'คณะทดสอบ', announcement: { ...evil.announcement, sections: { [FEE]: head } } };
+    const h = programmeCard(empty, DOC.fetched_at, DOC.year, 'fee').html; check('an empty fee table says so and shows no amount', /ยังไม่ระบุอัตรา/.test(h) && !/บาท\/ภาค/.test(h), h.slice(0, 300)); }
   { const ev = { ...evil, announcement: { ...evil.announcement, sections: { [FEE]: ['แผนการศึกษา | ระยะเวลาศึกษา | x | y', 'ค่าวิจัย | ค่าธรรมเนียมการศึกษาดูงาน', 'นักศึกษาไทย', '<img src=x onerror=alert(8)> | <b>1</b> | 1,000 | 0 | <script>alert(9)</script>'], 'ทุนการศึกษาของหลักสูตร': ['<svg/onload=alert(10)>'] } } };
     const fh = programmeCard(ev, '2026-11-02', '2570', 'fee').html + programmeCard(ev, '2026-11-02', '2570', 'scholarship').html;
     check('fee and scholarship text from the page is escaped', /1,000/.test(fh) && !/<(img|script|svg)[\s>/]/i.test(fh), fh.slice(0, 200)); }
