@@ -243,8 +243,17 @@ for (const q of ['สมัครเรียนได้ไหม', 'อยา�
   // The apply button must exist only for a programme the site shows as open. (A bad variable here once resolved to
   // the browser's window.open - always truthy - so closed programmes silently got an apply button.)
   const OPEN = 'กำลังเปิดรับสมัคร';
-  const btnWrong = A.filter(p => /🖊️/.test(programmeCard(p, DOC.fetched_at, DOC.year).links) !== (p.announcement.status === OPEN && !!p.announcement.apply_url));
+  // "Open" = the site's status AND a cut-off still ahead of today (an open announcement whose every cut-off has passed shows ⚪, no
+  // button). The card's light carries that, so the check holds on any day; it failed on 2026-12-01 when it compared the status only.
+  const cards = A.map(p => [p, programmeCard(p, DOC.fetched_at, DOC.year)]);
+  const btnWrong = cards.filter(([p, c]) => /🖊️/.test(c.links) !== (p.announcement.status === OPEN && !!p.announcement.apply_url && /🟢/.test(c.html))).map(([p]) => p);
   check('apply button appears only on open programmes (all ' + A.length + ' checked)', btnWrong.length === 0, btnWrong.map(p => p.code).slice(0, 6).join());
+  check('the green light only on a programme the site shows as open', cards.every(([p, c]) => !/🟢/.test(c.html) || p.announcement.status === OPEN));
+  { const was = globalThis.__today; globalThis.__today = '2026-11-02';
+    const c = programmeCard(by['3303M03G'], DOC.fetched_at, DOC.year); globalThis.__today = '2027-12-31';
+    const late = programmeCard(by['3303M03G'], DOC.fetched_at, DOC.year); globalThis.__today = was;
+    const open = by['3303M03G'].announcement.status === OPEN;
+    check('an open programme loses its apply button once every cut-off has passed (3303M03G, 2026-11-02 vs 2027-12-31)', !open || (/🖊️/.test(c.links) && !/🖊️/.test(late.links) && /⚪/.test(late.html)), `${by['3303M03G'].announcement.status}`); }
   // fee table: every data row on the page is read (none silently dropped); an empty table is said to be empty
   const feeL = p => p.announcement.sections[FEE] || [], dataRows = L => L.filter(l => l.includes('|') && !/^แผนการศึกษา \| ระยะเวลา|^ค่าวิจัย/.test(l)).length;
   const feeLost = A.filter(p => dataRows(feeL(p)) !== _pFee(feeL(p)).rows.length);
