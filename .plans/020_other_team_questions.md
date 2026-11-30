@@ -32,6 +32,12 @@ ticket plan on Google Sheets + Apps Script). Their screenshots: "ลงทะเ
       12 codes revised, 7 of them renamed by the university, 1 new; 4 route-golden probes and the page claims followed, cheatsheet
       regenerated). Each preview-first; demo_smoke on production: all hard checks pass, no warning. The weekly run could not open
       its PR (repo setting off); opened by hand as #153.
+- [x] Deployed 2026-11-30: D1 backups `reflexwork-20261130-224217.sql` and `-233345.sql` (exit 0, 44 KB each). Pages `3d431baf`
+      from `4131cb8` (PR #154, the 2026-11-23 catalogue: 3303M03G written exam 16 -> 17 Dec, 257 announcements; PR #155 site watch
+      leaves out the run-day post stamp), then `52e4a46a` from `4fea4d6` (PR #157, the 2026-11-30 catalogue: 258 announcements,
+      7302M04G renamed). The 2026-11-30 weekly run first failed: a test used live 2022M04G as its empty fee table and the site filled
+      it in; PR #156 made it a fixture, then the run was re-dispatched. demo_smoke on production: all hard checks pass, no warning.
+      Lesson: a test case must not depend on a live page staying incomplete; page claims (ann, names) move every week.
 
 ## Open
 - [ ] The 3 open misses are retrieval limits, not missing data (except results dates). Options, none ours alone:
