@@ -4,19 +4,18 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 pub fn next_number(dir: &Path) -> u32 {
     std::fs::read_dir(dir)
-        .map(|rd| {
-            rd.filter_map(|e| e.ok())
+        .map_or(0, |rd| {
+            rd.filter_map(Result::ok)
                 .filter_map(|e| e.file_name().to_str().and_then(|n| n.get(..3)).and_then(|p| p.parse::<u32>().ok()))
                 .max()
                 .unwrap_or(0)
         })
-        .unwrap_or(0)
         + 1
 }
 
 /// UTC civil date from the Unix clock (Howard Hinnant's days-from-civil inverse).
 pub fn today() -> String {
-    let secs = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0) as i64;
+    let secs = SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_secs()) as i64;
     let z = secs.div_euclid(86_400) + 719_468;
     let era = z.div_euclid(146_097);
     let doe = z - era * 146_097;

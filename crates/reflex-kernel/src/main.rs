@@ -26,8 +26,7 @@ async fn main() {
     let config_path = args
         .windows(2)
         .find(|w| w[0] == "--config")
-        .map(|w| w[1].as_str())
-        .unwrap_or("reflex-kernel.toml");
+        .map_or("reflex-kernel.toml", |w| w[1].as_str());
 
     let config = if std::path::Path::new(config_path).exists() {
         match KernelConfig::from_file(config_path) {
@@ -53,7 +52,7 @@ async fn main() {
         "Reflex Kernel initialized"
     );
 
-    let subcommand = args.get(1).map(|s| s.as_str()).unwrap_or("help");
+    let subcommand = args.get(1).map_or("help", String::as_str);
     match subcommand {
         "status" => {
             let policy = kernel.policy.lock().await;
@@ -97,7 +96,7 @@ async fn main() {
                 context_tags: raw_input
                     .split_whitespace()
                     .take(5)
-                    .map(|s| s.to_lowercase())
+                    .map(str::to_lowercase)
                     .collect(),
                 requester_pubkey: None,
                 workflow_id: None,

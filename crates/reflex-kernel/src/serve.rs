@@ -170,7 +170,7 @@ async fn route(
         .input
         .split_whitespace()
         .take(5)
-        .map(|s| s.to_lowercase())
+        .map(str::to_lowercase)
         .collect();
 
     let task = TaskSpec {
@@ -287,7 +287,7 @@ async fn feedback(
         .input
         .split_whitespace()
         .take(5)
-        .map(|s| s.to_lowercase())
+        .map(str::to_lowercase)
         .collect();
     let task = TaskSpec {
         id: Uuid::now_v7(),
