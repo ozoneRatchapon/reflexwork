@@ -217,7 +217,7 @@ pub fn is_not_a_question(q: &str) -> bool {
     if has_thai(s) {
         return false;
     }
-    p_ack().is_match(s) || is_bare_url(s) || (s.is_ascii() && s.chars().filter(|c| c.is_ascii_alphabetic()).count() <= 2)
+    p_ack().is_match(s) || is_bare_url(s) || (s.is_ascii() && s.chars().filter(char::is_ascii_alphabetic).count() <= 2)
 }
 
 /// `/^https?:\/\/\S+$/i`: one URL and nothing else.

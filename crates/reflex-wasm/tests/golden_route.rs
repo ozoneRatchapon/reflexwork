@@ -63,7 +63,7 @@ fn ported_prefix_matches_the_recorded_routes() {
             false => got.is_none(),
         };
         if !ok {
-            bad.push(format!("{q:?}: page {want_name}, rust {:?}", got.map(|g| g.name())));
+            bad.push(format!("{q:?}: page {want_name}, rust {:?}", got.map(reflex_wasm::route::Route::name)));
         }
     }
     // PIN: a tapped topic chip. The recorded question is the chip's title, the entry id is what the page passes as `pinnedId`
@@ -79,7 +79,7 @@ fn ported_prefix_matches_the_recorded_routes() {
             ported_seen += 1;
         }
         if !ok {
-            bad.push(format!("pin {pin_id:?} title {q:?}: page {want_name}, rust {:?}", got.map(|g| g.name())));
+            bad.push(format!("pin {pin_id:?} title {q:?}: page {want_name}, rust {:?}", got.map(reflex_wasm::route::Route::name)));
         }
     }
     assert!(pins >= 20, "contract has too few PIN samples: {pins}");
@@ -98,7 +98,7 @@ fn ported_prefix_matches_the_recorded_routes() {
             }
             let ok = if PORTED.contains(&want) { got == Some(want) } else { got.is_none() };
             if !ok {
-                bad.push(format!("session {qs:?} turn {q:?}: page {want_name}, rust {:?}", got.map(|g| g.name())));
+                bad.push(format!("session {qs:?} turn {q:?}: page {want_name}, rust {:?}", got.map(reflex_wasm::route::Route::name)));
             }
         }
     }

@@ -75,7 +75,7 @@ impl KbIndex {
         // rank by cosine (primary), overlap (tiebreak); stable, so equal rows keep the entry order
         scored.sort_by(|(_, a), (_, b)| b.cos.partial_cmp(&a.cos).unwrap_or(std::cmp::Ordering::Equal).then(b.overlap.cmp(&a.overlap)));
         // the gate score from cosine + margin to the runner-up
-        let (runner, runner_overlap) = scored.get(1).map(|(_, h)| (h.cos, h.overlap)).unwrap_or((0.0, 0));
+        let (runner, runner_overlap) = scored.get(1).map_or((0.0, 0), |(_, h)| (h.cos, h.overlap));
         for (i, (_, h)) in scored.iter_mut().enumerate() {
             let (margin, ov_lead) = match i {
                 0 => (h.cos - runner, h.overlap - runner_overlap),

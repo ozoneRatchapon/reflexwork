@@ -32,21 +32,21 @@ fn text_functions_match_the_page() {
             }
         }
         // the dump ran the predicates on the RAW text (the page runs them on the normalised text; both are covered by comparing the same input on both sides)
-        let json_of = |p: Option<Personal>| p.map(|p| Value::from(match p { Personal::Other => "other", Personal::SelfRecord => "self" })).unwrap_or(Value::Null);
+        let json_of = |p: Option<Personal>| p.map_or(Value::Null, |p| Value::from(match p { Personal::Other => "other", Personal::SelfRecord => "self" }));
         // stuckTopic: null -> not stuck, "" -> stuck with no area named, otherwise the area key
         let stuck_key = |r: Option<Option<usize>>| match r { None => Value::Null, Some(None) => Value::from(""), Some(Some(i)) => Value::from(reflex_wasm::route::stuck::cat_key(i)) };
         let raw: [(&str, Value, Value); 14] = [
             ("termYear", c["termYear"].clone(), norm_term_year(t).into()),
-            ("dateSpan", c["dateSpan"].clone(), date_span(t).map(|(a, b)| serde_json::json!({"start": a, "end": b})).unwrap_or(Value::Null)),
-            ("timeIntent", c["timeIntent"].clone(), time_intent(t).map(|i| Value::from(match i { TimeIntent::Registration => "registration", TimeIntent::Admissions => "admissions", TimeIntent::Any => "any" })).unwrap_or(Value::Null)),
+            ("dateSpan", c["dateSpan"].clone(), date_span(t).map_or(Value::Null, |(a, b)| serde_json::json!({"start": a, "end": b}))),
+            ("timeIntent", c["timeIntent"].clone(), time_intent(t).map_or(Value::Null, |i| Value::from(match i { TimeIntent::Registration => "registration", TimeIntent::Admissions => "admissions", TimeIntent::Any => "any" }))),
             ("finder", c["finder"].clone(), is_finder_question(t).into()),
             ("levelOnly", c["levelOnly"].clone(), is_level_only_question(t).into()),
-            ("enAsk", c["enAsk"].clone(), english_programme_ask(t).map(|(n, k)| serde_json::json!([n, k])).unwrap_or(Value::Null)),
-            ("aspect", c["aspect"].clone(), follow_up_aspect(t).map(Value::from).unwrap_or(Value::Null)),
+            ("enAsk", c["enAsk"].clone(), english_programme_ask(t).map_or(Value::Null, |(n, k)| serde_json::json!([n, k]))),
+            ("aspect", c["aspect"].clone(), follow_up_aspect(t).map_or(Value::Null, Value::from)),
             ("genericFee", c["genericFee"].clone(), is_generic_fee_question(t).into()),
             ("study", c["study"].clone(), has_study_intent(t).into()),
             ("stuck", c["stuck"].clone(), stuck_key(stuck_topic(t))),
-            ("wellbeing", c["wellbeing"].clone(), wellbeing_kind(t).map(Value::from).unwrap_or(Value::Null)),
+            ("wellbeing", c["wellbeing"].clone(), wellbeing_kind(t).map_or(Value::Null, Value::from)),
             ("personal", c["personal"].clone(), json_of(personal_ask(t))),
             ("restart", c["restart"].clone(), is_restart_phrase(t).into()),
             ("overview", c["overview"].clone(), is_overview_question(t).into()),

@@ -56,7 +56,7 @@ pub fn schedule_table(lines: &[String]) -> Schedule {
     for l in &lines[hi + 1..] {
         if !l.contains(SEP) {
             // QA F62: '(เปิดรับสมัคร …)' under the header is the opening date of the last, named round (twin of chatbot.html)
-            let last = cols.last().map(String::as_str).unwrap_or("");
+            let last = cols.last().map_or("", String::as_str);
             if l.starts_with("(เปิดรับสมัคร") && l.ends_with(')') && !last.is_empty() && !is_numbered_round(last) {
                 notes.push(format!("{last}: {}", &l[1..l.len() - 1]));
                 continue;
