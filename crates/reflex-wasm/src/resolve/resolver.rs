@@ -136,7 +136,7 @@ impl Catalogue {
         if self.entries.is_empty() || p.other.is_match(q) {
             return None;
         }
-        let fee_topic = p.topics.iter().find(|(_, re)| re.is_match(q)).map(|(k, _)| *k).unwrap_or("");
+        let fee_topic = p.topics.iter().find(|(_, re)| re.is_match(q)).map_or("", |(k, _)| *k);
         let topic = if fee_topic.is_empty() { p.asks.iter().find(|(_, re)| re.is_match(q)).map_or("", |(k, _)| *k) } else { fee_topic };
         if let Some(c) = p.code.captures(&q.to_uppercase()) {
             let code = &c[1];

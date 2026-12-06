@@ -142,8 +142,7 @@ fn route_with_gate(x: &[f32]) -> (&'static str, f32) {
             .iter()
             .enumerate()
             .max_by(|a, b| a.1.partial_cmp(b.1).unwrap())
-            .map(|(i, _)| i)
-            .unwrap_or(0);
+            .map_or(0, |(i, _)| i);
         let r = match best {
             1 => "McpAnalyze",
             2 => "McpSynthesize",
@@ -406,7 +405,7 @@ pub fn classify_smalltalk(text: &str) -> String {
     let mut stripped = q.to_string();
     for p in ["สวัสดี", "หวัดดี", "ดีครับ", "ดีค่ะ", "hello", "hi", "hey"] {
         if lower.starts_with(p) || q.starts_with(p) {
-            stripped = q[q.find(p).map(|i| i + p.len()).unwrap_or(0)..]
+            stripped = q[q.find(p).map_or(0, |i| i + p.len())..]
                 .trim_start_matches([' ', ','])
                 .to_string();
             break;
@@ -432,7 +431,7 @@ pub fn classify_smalltalk(text: &str) -> String {
     for (kind, w) in rows.iter() {
         let dot: f32 = w.iter().zip(f.iter()).map(|(wi, xi)| wi * xi).sum();
         let gate = 1.0 / (1.0 + (-dot / TAU).exp());
-        if gate > GATE && best.map(|(_, s)| gate > s).unwrap_or(true) {
+        if gate > GATE && best.is_none_or(|(_, s)| gate > s) {
             best = Some((kind, gate));
         }
     }

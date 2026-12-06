@@ -25,7 +25,7 @@ fn money_asked_outright(q: &str) -> bool {
     }
     q.match_indices("ค่า").any(|(i, m)| {
         let rest = &q[i + m.len()..];
-        rest.find("เท่าไ").is_some_and(|j| !rest[..j].chars().any(|c| c.is_whitespace()))
+        rest.find("เท่าไ").is_some_and(|j| !rest[..j].chars().any(char::is_whitespace))
     })
 }
 

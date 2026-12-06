@@ -41,7 +41,7 @@ fn aspects() -> &'static Vec<(&'static str, Regex)> {
 
 /// `_P_TOPIC[0][1].test(q)`: the question names a fee.
 pub fn names_a_fee(q: &str) -> bool {
-    patterns().topics.iter().find(|(k, _)| *k == "fee").map(|(_, re)| re.is_match(q)).unwrap_or(false)
+    patterns().topics.iter().find(|(k, _)| *k == "fee").is_some_and(|(_, re)| re.is_match(q))
 }
 
 /// `_P_FREEQ.test(q)`: "ฟรี" / free of charge.
@@ -57,7 +57,7 @@ fn names_a_level(q: &str) -> bool {
 /// `followUpAspect(q)`: a short follow-up that names only an aspect ("แล้วค่าเทอมล่ะ", "ต้องใช้เอกสารอะไร") of the programme just shown. `None` = not one.
 pub fn follow_up_aspect(q: &str) -> Option<&'static str> {
     let raw = q.trim_matches(|c: char| is_js_space(c));
-    if raw.is_empty() || raw.chars().filter(|c| !is_js_space(*c)).map(|c| c.len_utf16()).sum::<usize>() > 40 {
+    if raw.is_empty() || raw.chars().filter(|c| !is_js_space(*c)).map(char::len_utf16).sum::<usize>() > 40 {
         return None;
     }
     if patterns().other.is_match(raw) || names_a_level(raw) || programme_code().is_match(raw) || general_words().is_match(raw) {

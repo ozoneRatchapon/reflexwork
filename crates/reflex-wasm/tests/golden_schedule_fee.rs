@@ -41,7 +41,7 @@ fn fee_matches_js_for_every_programme() {
 /// a starred note, markup in a list line). Expected values were produced by the JS `_pFee`/`_pSchedule` (2026-11-03).
 #[test]
 fn edge_cases_follow_js() {
-    let s = |v: &[&str]| v.iter().map(|x| x.to_string()).collect::<Vec<_>>();
+    let s = |v: &[&str]| v.iter().map(std::string::ToString::to_string).collect::<Vec<_>>();
     let fee = serde_json::to_value(fee_table(&s(&[
         "แผนการศึกษา | ระยะเวลา | เหมาจ่าย | ค่าวิจัย | ดูงาน",
         "ค่าวิจัย/อุปกรณ์ | ค่าธรรมเนียมการศึกษาดูงาน",

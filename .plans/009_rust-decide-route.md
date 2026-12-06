@@ -61,7 +61,7 @@ Progress (2026-11-09): all 34 decided - 33 named routes in `PORTED`, and `not_fo
 ### D. Decisions that are not ours to make alone
 - [ ] Embeddings at run time (bge-m3: Thai 52% -> 75% first-right, needs a model per question; `benchmark/synth/README.md`)
 - [ ] Review sheet `benchmark/synth/review_001.tsv` filled by a person (a second AI read was done: 3 of 60 labels wrong)
-- [ ] Deploy `how-it-works.html` text change (committed `1d29927`, not live; the last deploy command was refused)
+- [x] Deploy `how-it-works.html` text change (committed `1d29927`): live since the 2026-11-30 production deploy (Pages `52e4a46a` from `4fea4d6`, which contains it); checked 2026-12-06 with curl on reflexwork.pages.dev/how-it-works.
 
 ## Branch map as first sketched (kept for the reasoning; the checklist above is the current list of 34 routes)
 1. `Wellbeing`: `wellbeingKind`. Comes before smalltalk.
